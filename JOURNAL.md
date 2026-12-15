@@ -3,7 +3,7 @@ title: "Rack Compressor"
 github: "https://github.com/cookiemonsternz/rack-compressor"
 description: "A 1u, rack mounted, FET based compressor with a custom circuit designed for a simple user facing interface, with lots of configurability and versatility available on the back."
 created_at: "2026-12-14"
-total_time: "4h"
+total_time: "7h"
 ---
 
 # December 15, 2026: Circuit design research.
@@ -26,3 +26,28 @@ Well, there is a bit of distortion in the circuit, but that is expected at the c
 Till then o/
 
 **Total time spent: 4h**
+
+# December 16, 2026: More maths!
+<!-- fabricate:entry 6372 -->
+
+Welp its now 1am but I decided I wanted to do the next bit tonight, so I went ahead and added in the second part of the circuit, doing the appropriate maths in my [notebook](https://www.desmos.com/notebook/oloyewfdbe/view).
+And heres the result!
+![Circuit with feedback bit](https://fabricate.hackclub-assets.com/f40c724c63f63a9373742496128eed7f67994bb5771cd5a3ddf16687ec0c532a/image-png/image.png)
+
+Yeah. A bit underwhelming.
+Its much less curvy, but its still clearly distorted, and I'm not very happy.
+I decided to take a second look at my maths, and found out that I'd been calculating R1 and R2 incorrectly, mixing up my bounds a bit and also just general stupidity. Unfortunately even with the correct calculations, it still looked (and sounded) a bit crap.
+
+
+This led me to go through and properly verify all the maths (again) and I found that my resistance selections, even with the right formula now, didn't actually satisfy my restraints. Not only was the output gain really low compared to my target, but I was also providing way too little voltage across the source and drain of the JFET.
+
+
+Optimising this required a bit of guessing and checking, and I ended up having to shift away from 10k for R3. It was made more difficult because I need very precise values to get my desired gain while keeping the right VDS, but eventually I dialed in some numbers with resistors available as basic parts on jlcpcb:
+![Circuit with good values](https://fabricate.hackclub-assets.com/b213f77625029d358886a4499eb15feb1ba2f944a8205c6d47057637c0eb2ef6/image-png/image.png)
+
+And yeah, much much better! No visible or audible distortion, and the gain is great (~5% above unity)
+
+All the maths should be up to date at the link, which I'm realising could be a problem as it will also be updated for the previous journal :| In future I will use snapshots reviewers <3
+[notebook snapshot](https://www.desmos.com/notebook/oloyewfdbe/view)
+
+**Total time spent: 3h**
