@@ -404,16 +404,35 @@
     "meta": {
       "version": 1
     },
+    "ngspice": {
+      "fix_include_paths": true,
+      "meta": {
+        "version": 0
+      },
+      "model_mode": 4,
+      "workbook_filename": ""
+    },
     "page_layout_descr_file": "",
     "plot_directory": "",
     "reuse_designators": true,
     "subpart_first_id": 65,
     "subpart_id_separator": 0,
-    "top_level_sheets": [],
-    "used_designators": "",
+    "top_level_sheets": [
+      {
+        "filename": "rack-compressor.kicad_sch",
+        "name": "rack-compressor",
+        "uuid": "dc30e9e7-b8e6-4c45-8f0d-e7a612e9a477"
+      }
+    ],
+    "used_designators": "U1,T1,#PWR1-7,R1-6,R8,Q1,C1",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "dc30e9e7-b8e6-4c45-8f0d-e7a612e9a477",
+      "rack-compressor"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

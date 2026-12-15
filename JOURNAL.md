@@ -3,11 +3,10 @@ title: "Rack Compressor"
 github: "https://github.com/cookiemonsternz/rack-compressor"
 description: "A 1u, rack mounted, FET based compressor with a custom circuit designed for a simple user facing interface, with lots of configurability and versatility available on the back."
 created_at: "2026-12-14"
-total_time: "7h"
+total_time: "7h 30m"
 ---
 
 # December 15, 2026: Circuit design research.
-<!-- fabricate:entry 6361 -->
 
 The type of compressor I'm looking to build is a FET compressor, which work by having a FET as their gain control (obviously). 
 I'm going to mock up a naive approach just based on my existing knowledge, and then do some proper research on common techniques.
@@ -28,7 +27,6 @@ Till then o/
 **Total time spent: 4h**
 
 # December 16, 2026: More maths!
-<!-- fabricate:entry 6372 -->
 
 Welp its now 1am but I decided I wanted to do the next bit tonight, so I went ahead and added in the second part of the circuit, doing the appropriate maths in my [notebook](https://www.desmos.com/notebook/oloyewfdbe/view).
 And heres the result!
@@ -51,3 +49,11 @@ All the maths should be up to date at the link, which I'm realising could be a p
 [notebook snapshot](https://www.desmos.com/notebook/oloyewfdbe/view)
 
 **Total time spent: 3h**
+
+# December 16, 2026: VCA into KiCad
+
+Very simple session this one.
+Just took the design from falstad and brought it into kicad. Took a minute because the only symbol I could find for the transistor was quite ugly, so I had to make one myself, but wasn't too much of an ordeal.
+![KiCad](https://fabricate.hackclub-assets.com/bc222936c08f43e07c80cf9fec175356de07807f6e3e462f71259a012325868b/image-png/image.png)
+
+**Total time spent: 30m**
