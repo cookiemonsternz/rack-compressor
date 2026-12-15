@@ -1,0 +1,7 @@
+*.log
+*.raw
+*.fft
+*.imp
+*.net
+input.wav
+output.wav
