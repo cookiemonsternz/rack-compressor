@@ -3,7 +3,7 @@ title: "Rack Compressor"
 github: "https://github.com/cookiemonsternz/rack-compressor"
 description: "A 1u, rack mounted, FET based compressor with a custom circuit designed for a simple user facing interface, with lots of configurability and versatility available on the back."
 created_at: "2026-12-14"
-total_time: "7h 30m"
+total_time: "16h 30m"
 ---
 
 # December 15, 2026: Circuit design research.
@@ -57,3 +57,155 @@ Just took the design from falstad and brought it into kicad. Took a minute becau
 ![KiCad](https://fabricate.hackclub-assets.com/bc222936c08f43e07c80cf9fec175356de07807f6e3e462f71259a012325868b/image-png/image.png)
 
 **Total time spent: 30m**
+
+# December 16, 2026: Circuit design! Peak detector
+
+The first thing I did today, just quickly, was bring the circuit into LTSpice as well. I just prefer it to falstad for audio as its much quicker to render and generally more useful. Anyway, here it is:
+![LTSpice sim](https://fabricate.hackclub-assets.com/eed56770e9eac3277a632678dbc1c29c1cca91d6e85a9271f409dfbcf956ec77/image-png/image.png)
+
+And here are some audio examples (this took me so long to sort oh my god):
+Dry:
+![Dry audio](https://fabricate.hackclub-assets.com/8157f2ffccdb61c2d802822ddf2833b11eae09ebb5f00aff08fe12cc87f85b41/video-mp4/dry.mp4)
+Processed:
+![Processed audio](https://fabricate.hackclub-assets.com/ea6dd466d6c027e7a42c1ea7a724bb6f8b55107da558f3e714fc3cb9aa0ed59e/video-mp4/vca_sin_amp.mp4)
+
+Anyway moving on! 
+For the peak detector circuit, I'm just using the very basic one straight from wikipedia, with some reasonable default values that I haven't done any math on :)
+![Peak detector](https://fabricate.hackclub-assets.com/2ede1cd1d02ae4058800d5e90570eb5c073c3303ae4577a68238807caf15d202/image-png/image.png)
+
+I think it might be a bit too fast, but I'll wait until I've got the circuit fully layed out to decide, so I can here the effect instead of just looking.
+
+My VCA works by having 4.5V be at full volume, and 0V completely cut off. I need to shift the detected peak volume such that below the threshold, the cv is >4.5V, and then as it crosses the threshold, it becomes less than 4.5V.
+Effectively: CV = (THRESHOLD + 4.5) - PEAK
+Which can be implemented in a circuit as:
+![Summing + differential amp](https://fabricate.hackclub-assets.com/75b5000ca15581d58064b8d6bb8729545c1c39892c2fb5eec9fa7df93dc4e83b/image-png/image.png)
+Which is the same as:
+![Summing + differential amp in one](https://fabricate.hackclub-assets.com/c594eaa80841c692926dfa9588a80e5ce76d1f7d8e0e75dbeee4087d8ba2ff9f/image-png/image.png)
+
+I'm going to be getting the 4.5V from the 15V rail, and just changing the weights on the summing, as by this formula:
+![formula](https://fabricate.hackclub-assets.com/7060cefc953e942b9304a4b429779db43d6305c3c452cc4dd4deff88011732ea/image-png/image.png)
+
+...
+
+Unfortunately I can't actually use this one, and have to use two seperate op amps. I did a bunch of math and realised it isn't possible to get 4.5V without changing either the rate of change of the threshold or the peak signal, both of which I am not willing to do.
+This is what I settled on:
+![Final layout](https://fabricate.hackclub-assets.com/3018817b18bbb00e645f3c3f3a7a130947b0a7a125cd6b315f9c452b4788b910/image-png/image.png)
+
+And heres the full thing in ltspice:
+![LTSpice Peak detector](https://fabricate.hackclub-assets.com/6cbe92597e97ce69222c9b8f0d070568035fd8c108100e0d31380db52f3bd5b9/image-png/image.png)
+As you can see, when the audio (green), goes above the threshold (cyan), the cv output (red) dips below 4.5V, which will lower the volume of the VCA and compress the signal.
+
+**Total time spent: 2h**
+
+# December 16, 2026: Putting it all together + Math fixes (again!)
+
+Welp I quickly put the whole circuit together, but I was having problems in that not only was my gain reduction not linear, but it was also only going to a maximum of a fivefold reduction, not the twentyfold that my maths said it should be.
+
+Took a bit of figuring out, but eventually I realised I'd read the datasheet wrong. I got my values from the typical parameter graphs, but those I think were for a different transistor in the series. The stated VTO for the j201 is actually ~-1V, not -4.5V :|, and the rds(min) is around 460.
+
+Annnnyyywayyy I did the maths again and picked new resistor values!
+[desmos notebook](https://www.desmos.com/notebook/v7qzpd7aa0/view)
+![New numbers](https://fabricate.hackclub-assets.com/d92e4afbada8607c301d3c9e573fdf8a9c25d4633b3a905942b448488b888dea/image-png/image.png)
+
+And now I'm getting quite close to the expected gain! its slightly off because the sample audio i'm using is a bit asymmetrical and has some dc offset, but once I put some input decoupling on the circuit it should be great.
+
+The next thing to add is a control for the ratio. This requires multiplying the gate signal by the ratio, such that:
+CV = 0.93 - Ratio*(Peak - Threshold)
+Which does unfortunately require me to add another op amp, as I need to shift my order of operations such that I calculate Peak-Threshold first.
+![Circuit with ratio](https://fabricate.hackclub-assets.com/b6fea2fc2f29f9990705d8db39b1b2dbb68701c924f3dec2d0fa8f57155799be/image-png/image.png)
+In the above image, red is the input, blue is the output, pink is the peak volume detected, and green is the gain reduction.
+
+I ended up quickly adding attack and release controls as well, quite an easy thing to add it turns out, just chucking a few potentiometers in the peak detector section.
+![Attack / Release circuit](https://fabricate.hackclub-assets.com/9a536ede78bb06a213d9e6dd6efa9133b3ef8755af797b308e50e848dc8efbb7/image-png/image.png)
+
+Heres a wee audio sample from the above:
+Dry:
+![Drums Dry](https://fabricate.hackclub-assets.com/70ab2d0c2514713de62e4e8f6ecc8fcbe0805408dbd86284325037ed197c3e68/video-mp4/drums-dry.mp4)
+Compressed:
+![Drums Compressed](https://fabricate.hackclub-assets.com/f5a1c39ba413f511518271bcc97c54b4b7f399ff09e9d6dd4313e92d2574c208/video-mp4/drums_compressed.mp4)
+
+That me done for the day I reckon. My goal for tomorrow is to change from a half wave to full wave rectifier in the peak detector, add a sidechain input, input and output gain controls, and a way to do some metering of input, gain reduction, and output levels. After thats all worked out in ltspice, I'll chuck it into KiCad, sort my pcb, make a case and we should be done!
+
+**Total time spent: 2h 30m**
+
+# December 17, 2026: More circuit design :)
+
+First things first for today, I want to swap from using a half to full wave rectifier. I don't want to deal with the classic diode setup as that will require additional biasing to compensate for voltage drop and overall just cause more problems, so I've found a [handy resource](https://www.ti.com/lit/an/sboa217b/sboa217b.pdf) which gives a design for an op amp based full wave rectifier.
+
+It works well up to ~50kHz at +-10V input, but unfortunately does act as a bit of a high pass filter going down in voltage, rolling off to around 1kHz at +-25mV input. This shouldn't be a massive problem for me though, as I'll have an input gain adjustment which should result in a mostly standardised input level, and compression isn't really needed at tiny voltages as the threshold will almost certainly be above it.
+
+Also, I unfortunately will likely not be able to use the standard TL072 for this one, as it has too low of a gain bandwidth product. Luckily for me, there are a couple other op amps available in jlcpcb's basic parts selection, and the NE5532DR has adequate specs, 10MHz GBW, and a 9V/uS slew rate, which should work perfectly.
+
+And heres the circuit:
+![Full wave rectifier](https://fabricate.hackclub-assets.com/f8fc304e34e2314139081ce54cffde9e5c5940d680e907440b9fbb53814920d9/image-png/image.png)
+The graph shows the frequency response while for different amplitudes of input, and its got a constant rolloff in terms of actual frequency response for every input amplitude which is good.
+
+And then the time domain output for different input voltages, with a 10kHz sine wave:
+![Output for different input voltages](https://fabricate.hackclub-assets.com/9953079ec190b9b336289e90d1c3bc053a79e896b3c10b13531335bd5da50cb1/image-png/image.png)
+
+Looks pretty good :) Making the low voltage one a bit more clear though:
+![10k sin, 25mV](https://fabricate.hackclub-assets.com/994beb85250753da1c3af438a12270c9621ba81aba6881dd515bdbd00548414a/image-png/image.png)
+Yeah, definitely some distortion, so it'll just be good to make sure that the level is decent.
+
+I chucked it into the main circuit, but ran into a couple issues which took a minute to track down. Turns out the 50R pull down resistor before the thing was completely overwhelming the output op amp of the vca, and causing some horrible clipping, so I just removed it, shouldn't really be necessary in my case, as I don't care about a low input impedance.
+
+After a bunch of tweaking of values in the peak detector circuit (The rectifier kinda threw off my previous numbers), and also adding in actual potentiometer components I found online, this is what I came up with:
+![Compressor with rectifier](https://fabricate.hackclub-assets.com/32ac2aab9f71f1375318575e8384b31c5caad94655936a968cd65bbc4664aaea/image-png/image.png)
+This is getting quite slow to simulate though - might need to stop combining everything together :(
+
+Heres the audio from the above screenshot:
+Dry:
+![Drums dry](https://fabricate.hackclub-assets.com/d6b63b468154612f6d5221a5e40fa643600ebfe6a534af33f52e3e035f2164cc/video-mp4/drums-dry.mp4)
+Compressed:
+![Drums compressed](https://fabricate.hackclub-assets.com/cfb8333f1093289746d75a5f63c352885ccde551d70f86787aebe09e6de741a2/video-mp4/drums_compressed_full_wave_rectifier.mp4)
+
+Oops just after doing that I realised my peak detector isn't quite properly tracking :( Added another buffer in between the output of the peak detector and the threshold subtractor thing and it fixed it :) I feel that perhaps I have a bit of an overreliance on op amps but I am willing to leave this addiction as is for now.
+
+![Output with buffer](https://fabricate.hackclub-assets.com/5bba4fd623ccce0a2ffc8ad541cf2c9d69c7b540fdae0f8f0b06f43134e9c481/image-png/image.png)
+
+Alrighty then, that's the first job off the list done and its already been like 2 hours :/
+Next up, sidechain input! Fortunately this ones really easy, and I'm not going to include it in the ltspice sim because theres really no point. Instead of routing the vca output into the rectifier + peak detector, you just take some other signal, so that its volume modulates the amplitude of the main input. Super easy, will just need a basic input section.
+
+Next up is input and output gain :)
+My ideal voltage after the input section is +-10V, and line level audio tends to be between +-0.5V to +-2V peak, so I'm going to say I want a maximum gain of 20x, and then a minimum of 0.25x, which should be way more than adequate.
+
+I elected to use a non-inverting amplifier with a fixed gain non inverting amplifier preceded by a voltage dividing potentiometer.
+![Input gain stage](https://fabricate.hackclub-assets.com/101c3c45313b35f26d74a8c7123b686ac5c23d4f72a5b4fe329b433161c99fd5/image-png/image.png)
+I've used a voltage divider which should allow between 2.5% and 100% of the level through, and then a 20x gain non inverting op amp, for a range of 0.5x-20x gain :)
+
+And then the output gain! This ones a bit more important to get right: when the knob is at 12 o'clock it should be the same level as the input, whereas its mostly expected to have to fiddle with input gain to get the right level. I also need to invert the output, due to the full wave rectifier I added or something, I don't really know, my output is 180 degrees out of phase.
+
+To this end, I've decided to use an inverting op amp with variable gain, which should provide pretty much exactly what I need. In terms of range, I'm not as fussy as with input. Ideally it should be able to scale back down to line level but I'm not too worried if it doesn't, as virtually everything has an input gain adjustment.
+I settled on this circuit:
+![Output gain](https://fabricate.hackclub-assets.com/54cd5aa3c509db2d9979441b03f56259b62fc872ed2fc00786b0f74ff2787110/image-png/image.png)
+This results in the desired output gain, and the trimpot exists so you can align unity gain to the middle of the main gain pot. This has to be there as the main gain pot is an audio taper, so not very easy to fit regular resistor values to. Also each pot is slightly different so its good to have some adjustability.
+
+And this leaves this circuit for the full thing so far:
+![Full circuit](https://fabricate.hackclub-assets.com/6a77876d9b4c491c1a53f3b6f96a354f31a3769dae43c1260cead790d4daf58e/image-png/image.png)
+
+This is excluding the sidechain input obviously, which I think will want another input gain stage.
+
+Other than that, the only thing to do is some level monitoring. I want this in a couple of places. I quite enjoy the three light system on the supercharger vst which gives you an easy way to find the right input level for the compressor:
+![Supercharger input trim](https://fabricate.hackclub-assets.com/8005180d78eb1e0a7c8b48b0107b3af0d311f02fb3f09abfeb5a4f1e957aaf11/image-png/image.png)
+
+I think something similar to this could be lovely.
+Implementation wise, I'll add another peak detector, but with much longer attack and release times, to derive a more general input level, and then just light up the leds depending on the level. Nominal signal level should be between 3V and 8V I think, as this leaves ~3-5V of headroom and makes the threshold control normal ish to use.
+
+Eventually, I settled on this circuit:
+![Three led indicator](https://fabricate.hackclub-assets.com/31aa3fb22cec05659ef0628728396ecf88f3949bfe95d5fa0edf55d898af31c1/image-png/image.png)
+It uses 4 comparators, 2 of them check whether the level is above or below each threshold, and activate the corresponding led, and the other 2 combine to make a window comparator, checking if the input is inside the bounds and turning on the green led if it is.
+
+Took quite a while to get this sorted, as I'd never used a comparator before so had to do some reading up on them. Turns out they're pretty much just op amps, you can do the same thing with op amps, but they're not really good at handling it as it pushes them rail to rail, so comparators are a better option here (still basic parts as well!). 
+
+I tried doing custom spice models for the diodes, but it kept on freezing ltspice so I just went for a premade model lol.
+
+The peak detector is a similar topology to the other one, expect it isn't adjustable and has quite a long attack and release time, so that the level is very smoothed out.
+
+The full circuit is starting to look quite complicated :|
+![Full circuit](https://fabricate.hackclub-assets.com/1838c2449cc91cfd04f55f0f71a3e29993904191c35e64b28b305edce2996d1b/image-png/image.png)
+
+I'm going to split the journal here, I don't like making them too long it stresses me out. Next thing on the agenda for today is the VU meter driver (the thing I just made is just an input level monitor for convenience, I also want a proper VU meter that I can assign to display either input volume, output volume, or gain reduction)
+
+See you soon!
+
+**Total time spent: 4h 30m**
