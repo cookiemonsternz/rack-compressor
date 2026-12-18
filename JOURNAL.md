@@ -3,7 +3,7 @@ title: "Rack Compressor"
 github: "https://github.com/cookiemonsternz/rack-compressor"
 description: "A 1u, rack mounted, FET based compressor with a custom circuit designed for a simple user facing interface, with lots of configurability and versatility available on the back."
 created_at: "2026-12-14"
-total_time: "16h 30m"
+total_time: "20h 30m"
 ---
 
 # December 15, 2026: Circuit design research.
@@ -209,3 +209,26 @@ I'm going to split the journal here, I don't like making them too long it stress
 See you soon!
 
 **Total time spent: 4h 30m**
+
+# December 17, 2026: VU Meter
+
+Welp its finally time for the most horrible part.
+VU meters, while they're meant to conform to a standard, typically don't, unless you pay an absurd amount of money. After a bit of searching, I managed to find one for pretty cheap on aliexpress which actually provided a datasheet :O
+
+Also found a [lovely article](https://michaelfidler.com/articles/practical-vu-meter-circuits/) which seems to use a very similar model in the example circuit which is great :)
+
+Unfortunately, I'm not going to be able to fully simulation this in LTSpice, as it doesn't really model physical things like a moving coil vu meter. I can build the core of the circuit though so thats something.
+
+Welp I've built the circuit now. I'll go through and explain my choices.
+_this below was v1, then i scrapped it and redid it below for v2, the current version. the explanation is about v2 but i wanted to show v1 bc why not_
+![VU Meter driver circuit](https://fabricate.hackclub-assets.com/61edd5b74a5d40f68c714875e9e5479dbef6153dce2cb48211661368744e5a7f/image-png/image.png)
+_V2_
+![VU Meter driver circuit](https://fabricate.hackclub-assets.com/88c19b8ddb1a0f5b4d5a9f0133c3a18bc2dc60bd31fac95ad64516ecf737e76c/image-png/image.png)
+
+Lets start with the input sections. I have one for the two actual audio inputs. All these do is adjust the output scale. They're tuned so that I can adjust a range of approx 3V - 15V to be 0dB on the meter, but I'll probably set it to be around 7V, matching the input monitor three led thing.
+
+The next input section is the one for monitoring the gain adjustment. (Encompassing the blocks labelled CLAMP <1V, OFFSET + SCALE, and CLAMP >0V) Because the actual cv voltage ranges from 0.93V to 0V (full volume to -26dB) I have to offset and scale the level, so I set up a differential amplifier such that the output drives the VU meter between 0uA and 500uA, which goes over its full range, including an offset trimpot for adjusting it properly. I also had to clamp the value at <1V, as the cv goes way higher than this, which would increase the output current past 500uA and posssibly blow up the VU meter, same thing for clamping it at >0V. This isn't as much of a worry with the XXXX
+
+Ok I'm cutting you off there. It's been an extra two hours and i'm having more problems. Will have to pick this up again tomorrow, I'll update with details on the problems then :) Basically just trouble current limiting the audio inputs which is requiring a full change of topology which is tricky as I don't know how full wave rectifiers work. I have legitimately spent two hours just reading circuit design documents and trying stuff - incredibly painful lol.
+
+**Total time spent: 4h**

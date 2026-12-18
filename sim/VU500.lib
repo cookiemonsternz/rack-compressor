@@ -1,0 +1,15 @@
+* Pins: IN, OUT, NEEDLE
+* NEEDLE = 0V to 1V
+
+.subckt VU500 IN OUT NEEDLE
+
+Rsense IN N1 1
+Lcoil N1 N2 10m
+Rcoil N2 OUT 650
+
+Benv ENV 0 V=abs(I(Rsense))*2000
+
+Rball ENV NEEDLE 1k
+Cball NEEDLE 0 65u
+
+.ends VU500
