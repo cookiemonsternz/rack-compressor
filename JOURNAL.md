@@ -232,3 +232,48 @@ The next input section is the one for monitoring the gain adjustment. (Encompass
 Ok I'm cutting you off there. It's been an extra two hours and i'm having more problems. Will have to pick this up again tomorrow, I'll update with details on the problems then :) Basically just trouble current limiting the audio inputs which is requiring a full change of topology which is tricky as I don't know how full wave rectifiers work. I have legitimately spent two hours just reading circuit design documents and trying stuff - incredibly painful lol.
 
 **Total time spent: 4h**
+
+# December 18, 2026: VU Meter (again)
+
+Ok, I ended up staying up quite late and doing some thinking, and I'm now at the point of trying to figure out the best solution with actual knowledge of what I'm doing.
+My original circuit from the other day did work, but I was unhappy with the fact that if I configured 0db as 10V, because my signal can theoretically peak at 15V (and will if someone doesn't set the gain properly), the VU meter could have more than its maximum rated current passed across it and break, so I was trying to add a current limiter to prevent this. Unfortunately, this proved quite tricky, as I didn't have a clue how current limiters worked. My understanding of the rectifier setup I was copying from another design was also shaky at best, so I kept on wandering around blindly in the dark and tripping over at every hurdle. Quite a frustrating experience to say the least. 
+
+Yesterday night, I did a bunch more reading on how the VU Meter works, how rectifiers work, and how current limiters work, and I've decided I'll go through and make my own fully custom design instead of copying the one from before.
+
+Alright, lets start again from scratch.
+For the input volume monitoring, I want it to display the average input level, where 0dB is a +-10V peak sine wave. To do this, I need to provide a rectified audio signal as current to the VU meter, where a +-10V peak input provides 500uA peak current. I also want to add current limiting, such that current is hard limited at 500uA as not to damage the meter.
+
+Thus, the signal chain could look like:
+1. Input -> Rectifier -> Voltage Limit -> VCCS -> Meter
+2. Input -> Rectifier -> Current Limit -> Meter
+
+The original used a topology of Input -> Rectifier -> Meter, without any current limiting. So the natural solution is to add a current limiting circuit in between the rectifier and meter.
+
+In terms of a current limiting circuit, I have a few options. This is the first arrangement I tried:
+![Transistor based](https://cdn.hackclub.com/01a286cf-e93e-71e8-927d-3c0625750910/paste-1797558094025.png)
+Unfortunately, it is relatively non-linear and also directly depends on the characteristics of the transistor, so will need manual calibration which isn't ideal.
+
+Instead, I'll use a voltage limiter. My three led system goes green for a peak voltage between 3V and 8V, so I'm going to aim for 0dB to be peak voltage 7V. The 500uA is for full scale, e.g +5dB, so 0dB will sit around 350uA.
+If the current at 7V peak is 350uA, then +5dB will be at around 10V peak, which is below the theoretical max of 15V. I'll add a voltage clamp at 10V, which should work nicely.
+
+I've decided I'll use the orignal topology from the guide, as it has some quite nice features in it, so doing a bit of experimenting, and it outputs 500uA at 350mV, and 350uA at 250mV. As such, I can say that Meter Current = 1.4 * Input Voltage. So for my 0db at 7V, I'll need to scale the input voltage by 1/28. Easy enough to do with a non-inverting op amp with values of 10k and 270k resistors.
+
+Then the thresholding, which I'll do after scaling to avoid having to be close to the rails on the op amps. I made the threshold adjustable from about 0.25 to 0.4V, so I can adjust it as needed for the specific meters characteristics.
+
+![Input VU meter circuit](https://cdn.hackclub.com/01a28765-88da-79c7-ba17-d44e8c873acf/paste-1797567900827.png)
+
+So yeah! Thats the circuit for the audio input done. I've already completed the gain reduction one, so I'll add that in as well.
+
+![VU meter circuit + gr](https://cdn.hackclub.com/01a28769-9301-7c7a-8649-cb8197963ed2/paste-1797568165489.png)
+
+Next up is output. The output gain should target line level, so it should be +4dB @ 1.75V peak, or 0dB @ 1V peak. Thus, I need to divide the input signal (output volume) by ~2.8. The thresholds and rectifier can be reused which should save on a bunch of components.
+
+And heres the final circuit!
+![VU meter circuit + output](https://cdn.hackclub.com/01a28785-412c-70c6-998e-c53183b41cb7/paste-1797569979510.png)
+
+I'm going to say there, that the compressors main circuit is complete!
+![Full compressor circuit](https://cdn.hackclub.com/01a2878e-21f9-7010-88f8-dc073a127c62/paste-1797570560408.png)
+
+I'm going to end this journal here, with the next goal to get started on transferring stuff into KiCad and adding all the filtering, switching, and sidechain things that a real circuit needs.
+
+**Total time spent: 4h**
