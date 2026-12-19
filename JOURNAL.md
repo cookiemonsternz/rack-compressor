@@ -277,3 +277,60 @@ I'm going to say there, that the compressors main circuit is complete!
 I'm going to end this journal here, with the next goal to get started on transferring stuff into KiCad and adding all the filtering, switching, and sidechain things that a real circuit needs.
 
 **Total time spent: 4h**
+
+# December 19, 2026: Into KiCad
+
+First job today was laying out the full structure of the circuit in KiCad. I opted to use hierarchical sheets quite extensively, which left me with this structure overall (note the sheets on the left).
+
+![KiCad hierarchical layout](https://cdn.hackclub.com/01a28b7d-b01b-7bba-9d36-921dfd69b115/paste-1797636591508.png)
+
+Next up was slowly going through each sheet and filling them up with the actual components in each section. So, in order:
+
+VCA:
+![VCA](https://cdn.hackclub.com/01a28b8c-3416-7631-b329-b2cfe016a974/paste-1797637541387.png)
+
+Rectifier:
+![Rectifier](https://cdn.hackclub.com/01a28b94-70db-7571-a690-16ffa9077a43/paste-1797638082328.png)
+
+Peak detector:
+![Peak detector](https://cdn.hackclub.com/01a28b9f-4c1a-7664-8bd7-05aac679afd0/paste-1797638793799.png)
+
+Threshold / Ratio:
+![Threshold / ratio](https://cdn.hackclub.com/01a28ba8-a6e5-7e78-8d46-19d4e108fc38/paste-1797639406853.png)
+
+I also had to add a proper control for the threshold, as previously I'd been using a magic voltage source. I quickly replaced it with this, which gives a range of 0V to 10V.
+![Threshold control](https://cdn.hackclub.com/01a28c8a-de83-7411-adcc-006d6ad13273/paste-1797654231883.png)
+
+Output Gain:
+![Output gain](https://cdn.hackclub.com/01a28c90-b569-7971-94f1-be1b6060ae1d/paste-1797654614564.png)
+
+Input Gain:
+![Input gain](https://cdn.hackclub.com/01a28c93-ba22-7ea1-84da-9a69a0d90027/paste-1797654812451.png)
+
+LED Peak detector:
+![LED peak detector](https://cdn.hackclub.com/01a28c96-97cc-7437-8b71-cccd5380da9c/paste-1797655000200.png)
+
+LED Level indicator:
+![LED Level indicator](https://cdn.hackclub.com/01a28ca0-ff06-7c8a-8291-3282bb0dc93e/paste-1797655682357.png)
+
+VU meter input scaling:
+![VU meter input scaling](https://cdn.hackclub.com/01a28ca5-0b77-791a-ac1b-85bc2a14250a/paste-1797655947383.png)
+Eh you get the gist. 
+
+Now that all thats done, I can get onto properly finishing up the circuit. The things still left to do are:
+1. Input / Output connections
+2. VU Meter backlight
+3. Power supply
+4. Test points
+5. VU meter switching (selecting between input, output, gr monitoring)
+6. probs some other stuff
+
+First up, input and output connections!
+I'd ideally want a 2 in 1 xlr & 1/4" TRS connector for inputs, such that you can use either xlr, balanced 1/4", or regular 1/4". 
+
+Balanced inputs do require an additional bit of circuitry, and I found a [lovely article](https://sound-au.com/articles/balanced-2.htm) explaining it (side note, that site is absolutely insane! I wish I found it sooner lol, so much electronics info).
+
+Nevermind I've been doing a bunch of reading and decided that this is a job for tomorrow! Looks like it'll be a bit of work.
+Byyyeee!
+
+**Total time spent: 2h**

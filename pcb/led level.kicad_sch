@@ -1,0 +1,161 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "84cf7e90-3757-4022-9f9c-f5d7a6401992")
+	(paper "A4")
+	(lib_symbols)
+	(wire
+		(pts
+			(xy 91.44 52.07) (xy 109.22 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f571846-85fc-4c99-99ef-d7bd1ab40a3c")
+	)
+	(wire
+		(pts
+			(xy 63.5 52.07) (xy 68.58 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2f2b750-abd0-40ea-909b-1f214c3028dd")
+	)
+	(hierarchical_label "INPUT POST GAIN"
+		(shape input)
+		(at 63.5 52.07 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4666695c-e3d8-451e-8019-51e1b26d34c5")
+	)
+	(sheet
+		(at 68.58 49.53)
+		(size 22.86 5.08)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "5468aa72-a0c5-45ed-a6c0-e7278e48b852")
+		(property "Sheetname" "PEAK DETECTOR"
+			(at 68.58 48.8184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "led_level_peak_detector.kicad_sch"
+			(at 68.58 55.1946 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "INPUT" input
+			(at 68.58 52.07 180)
+			(uuid "9fa7e259-e092-4706-a6b0-b1db289763d3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PEAK LEVEL" output
+			(at 91.44 52.07 0)
+			(uuid "02ac83d6-8559-4886-87bd-82f8de9737c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "rack-compressor"
+				(path "/dc30e9e7-b8e6-4c45-8f0d-e7a612e9a477/267cf7c9-2f46-45b6-9b11-d198b95451b5"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 109.22 41.91)
+		(size 19.05 21.59)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "97d73c3f-6da7-4150-bc61-b47ebd07a2be")
+		(property "Sheetname" "LEVEL INDICATOR"
+			(at 109.22 41.1984 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "level indicator.kicad_sch"
+			(at 109.22 64.0846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "INPUT" input
+			(at 109.22 52.07 180)
+			(uuid "34281127-0f5c-4b0c-b432-26b71ca2ccfd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "rack-compressor"
+				(path "/dc30e9e7-b8e6-4c45-8f0d-e7a612e9a477/267cf7c9-2f46-45b6-9b11-d198b95451b5"
+					(page "11")
+				)
+			)
+		)
+	)
+)
