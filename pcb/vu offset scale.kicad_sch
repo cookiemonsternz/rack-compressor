@@ -3136,7 +3136,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "eb00e240-2d77-40bb-845f-1db1324cffe5")
+		(uuid "eb00e240-2d77-40bb-845f-1db1324cffe6")
 		(property "Reference" "U15"
 			(at 58.42 78.74 0)
 			(show_name no)
@@ -3191,28 +3191,28 @@
 			)
 		)
 		(pin "3"
-			(uuid "54bfc482-5dc1-43b5-a8af-47fe5dfb28c9")
+			(uuid "54bfc482-5dc1-43b5-a8af-47fe5dfb28ca")
 		)
 		(pin "6"
-			(uuid "0833359c-3cd6-480b-8841-32323b76b41a")
+			(uuid "0833359c-3cd6-480b-8841-32323b76b41b")
 		)
 		(pin "4"
-			(uuid "5997894d-586d-4521-bd48-8b862a33e9ef")
+			(uuid "5997894d-586d-4521-bd48-8b862a33e9f0")
 		)
 		(pin "1"
-			(uuid "520fe12d-2a50-45de-911f-68710185f20f")
+			(uuid "520fe12d-2a50-45de-911f-68710185f210")
 		)
 		(pin "8"
-			(uuid "c8889c2d-cebe-4e59-9d28-3714dd0980d7")
+			(uuid "c8889c2d-cebe-4e59-9d28-3714dd0980d8")
 		)
 		(pin "2"
-			(uuid "5829e400-5fb2-4fff-86a1-8885f5834f1d")
+			(uuid "5829e400-5fb2-4fff-86a1-8885f5834f1e")
 		)
 		(pin "5"
-			(uuid "62732f50-de1c-4ddf-b36c-fb85c3b32d2f")
+			(uuid "62732f50-de1c-4ddf-b36c-fb85c3b32d30")
 		)
 		(pin "7"
-			(uuid "d6ed6483-f991-460c-9f19-26b0f11768eb")
+			(uuid "d6ed6483-f991-460c-9f19-26b0f11768ec")
 		)
 		(instances
 			(project "rack-compressor"

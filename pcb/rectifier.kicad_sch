@@ -1726,28 +1726,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc05c865-45a7-4c01-87ce-e88c8a533c95")
+			(uuid "cc05c865-45a7-4c01-87ce-e88c8a533c96")
 		)
 		(pin "5"
-			(uuid "0afc00fe-0e9e-4734-aad8-2e5888ed5ecb")
+			(uuid "0afc00fe-0e9e-4734-aad8-2e5888ed5ecc")
 		)
 		(pin "2"
-			(uuid "198858af-990e-4b4e-9641-ee200f915564")
+			(uuid "198858af-990e-4b4e-9641-ee200f915565")
 		)
 		(pin "7"
-			(uuid "c15835af-3e38-4a2f-bc7b-32f7bfc74ba1")
+			(uuid "c15835af-3e38-4a2f-bc7b-32f7bfc74ba2")
 		)
 		(pin "4"
-			(uuid "c84a36f2-9e56-4261-a13d-3ced6a60b999")
+			(uuid "c84a36f2-9e56-4261-a13d-3ced6a60b99a")
 		)
 		(pin "8"
-			(uuid "19a5b596-e7df-4fb2-8b54-a2a9a0cf8a80")
+			(uuid "19a5b596-e7df-4fb2-8b54-a2a9a0cf8a81")
 		)
 		(pin "3"
-			(uuid "3278e2dc-ab78-42ae-80df-2c0aa5676655")
+			(uuid "3278e2dc-ab78-42ae-80df-2c0aa5676656")
 		)
 		(pin "6"
-			(uuid "fa32b8b5-dce4-4f20-b422-150e9e1eb135")
+			(uuid "fa32b8b5-dce4-4f20-b422-150e9e1eb136")
 		)
 		(instances
 			(project "rack-compressor"
@@ -2224,28 +2224,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc05c865-45a7-4c01-87ce-e88c8a533c95")
+			(uuid "cc05c865-45a7-4c01-87ce-e88c8a533c97")
 		)
 		(pin "5"
-			(uuid "0afc00fe-0e9e-4734-aad8-2e5888ed5ecb")
+			(uuid "0afc00fe-0e9e-4734-aad8-2e5888ed5ecd")
 		)
 		(pin "2"
-			(uuid "198858af-990e-4b4e-9641-ee200f915564")
+			(uuid "198858af-990e-4b4e-9641-ee200f915566")
 		)
 		(pin "7"
-			(uuid "c15835af-3e38-4a2f-bc7b-32f7bfc74ba1")
+			(uuid "c15835af-3e38-4a2f-bc7b-32f7bfc74ba3")
 		)
 		(pin "4"
-			(uuid "c84a36f2-9e56-4261-a13d-3ced6a60b999")
+			(uuid "c84a36f2-9e56-4261-a13d-3ced6a60b99b")
 		)
 		(pin "8"
-			(uuid "19a5b596-e7df-4fb2-8b54-a2a9a0cf8a80")
+			(uuid "19a5b596-e7df-4fb2-8b54-a2a9a0cf8a82")
 		)
 		(pin "3"
-			(uuid "3278e2dc-ab78-42ae-80df-2c0aa5676655")
+			(uuid "3278e2dc-ab78-42ae-80df-2c0aa5676657")
 		)
 		(pin "6"
-			(uuid "fa32b8b5-dce4-4f20-b422-150e9e1eb135")
+			(uuid "fa32b8b5-dce4-4f20-b422-150e9e1eb137")
 		)
 		(instances
 			(project "rack-compressor"

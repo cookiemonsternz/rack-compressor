@@ -334,3 +334,30 @@ Nevermind I've been doing a bunch of reading and decided that this is a job for 
 Byyyeee!
 
 **Total time spent: 2h**
+
+# December 23, 2026: Final circuit bits
+
+Welp I'm back onto it! Been a few days because I've been quite busy travelling and whatnot, currently up in the north island with family for christmas, but I want to get this done before the new year for those juicy extra scraps :)
+
+Todays goal is to finish off the circuit design, so I guess starting with the balanced line receiver. 
+I've decided to go with more of a basic, classic, instrumentation amplifier, which although it has a lower CMRR, which will introduce more noise, it is much more easy to find numbers for and tbh, I'm not trying for a hi-fi compressor. The noise adds character :)
+![Balanced line reciever](https://cdn.hackclub.com/01a2a0fd-f51b-7d28-9345-1da2fc9145a4/paste-1797997328733.png)
+
+Then chucking them into KiCad (need another for the sidechain input :)
+![Line receiver kicad](https://cdn.hackclub.com/01a2a113-acbd-7c18-b055-9c67bac228f2/paste-1797998751807.png)
+![Line receiver circuit kicad](https://cdn.hackclub.com/01a2a113-ff6c-75d0-845e-d1164f094129/paste-1797998773040.png)
+_I also added some filtering :)_
+
+Next up is the balanced output, again I've decided to just go with the basic circuit, don't need anything too fancy after all.
+![Output kicad](https://cdn.hackclub.com/01a2a13d-8883-7ac8-a547-6271b3dfd97d/paste-1798001494638.png)
+![Output circuit kicad](https://cdn.hackclub.com/01a2a13d-dd41-724b-8360-cc3fc0b325db/paste-1798001516354.png)
+
+For the VU meter backlight, I just need a 12V rail made available, so I've opted for one of the basic buck-buck converters. Pretty simple circuit:
+![Buck buck circuit](https://cdn.hackclub.com/01a2a1c2-cd53-75a4-96b0-a4309ed2cc9b/paste-1798010227471.png)
+
+Next up, the main power rails (+-15V). For this I'm going for a couple C32078 chips, which can be configured as a step-up and inverting converter. I'm going to power it from 12V, as I already have a 10A 12V dc power supply that I can chuck in the box.
+![Step-up / invert circuit](https://cdn.hackclub.com/01a2a1fa-7326-7c3b-93ad-141627ca44de/paste-1798013874059.png)
+
+Alright, thats going to have to be it for tonight. Tmmrw I'll go through and add test points and the vu meter switching, and just generally go over everything and check all the circuits one last time. Byyeee
+
+**Total time spent: 3h**
